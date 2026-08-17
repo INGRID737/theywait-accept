@@ -5,3 +5,4 @@ Edge Function `tutor-respond` de Supabase. Supabase no permite mostrar HTML en
 un GET desde un enlace de email, por eso existe este puente.
 
 No contiene lógica de negocio ni datos: todo vive en Supabase.
+
