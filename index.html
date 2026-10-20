@@ -39,13 +39,16 @@
   var token = qs.get('token') || '';
   var action = qs.get('action') || '';
   var lang = (qs.get('lang') || navigator.language || 'es').slice(0, 2).toLowerCase();
-  if (['es', 'en', 'fr'].indexOf(lang) < 0) lang = 'es';
+  if (['es', 'en', 'fr', 'de', 'pt', 'ja'].indexOf(lang) < 0) lang = 'es';
   document.documentElement.lang = lang;
 
   var MSG = {
     es: { loading: 'Cargando tu invitación…', err: 'No se pudo cargar la invitación. Comprueba tu conexión y vuelve a abrir el enlace del email.', noToken: 'Este enlace no es válido. Abre el botón del email que recibiste.' },
     en: { loading: 'Loading your invitation…', err: 'Could not load the invitation. Check your connection and open the email link again.', noToken: 'This link is not valid. Use the button in the email you received.' },
-    fr: { loading: 'Chargement de ton invitation…', err: 'Impossible de charger l\'invitation. Vérifie ta connexion et rouvre le lien de l\'email.', noToken: 'Ce lien n\'est pas valide. Utilise le bouton de l\'email reçu.' }
+    fr: { loading: 'Chargement de ton invitation…', err: 'Impossible de charger l\'invitation. Vérifie ta connexion et rouvre le lien de l\'email.', noToken: 'Ce lien n\'est pas valide. Utilise le bouton de l\'email reçu.' },
+    de: { loading: 'Deine Einladung wird geladen…', err: 'Die Einladung konnte nicht geladen werden. Prüfe deine Verbindung und öffne den Link in der E-Mail erneut.', noToken: 'Dieser Link ist nicht gültig. Nutze den Button in der E-Mail, die du erhalten hast.' },
+    pt: { loading: 'Carregando o seu convite…', err: 'Não foi possível carregar o convite. Verifique a sua conexão e abra novamente o link do e-mail.', noToken: 'Este link não é válido. Use o botão do e-mail que você recebeu.' },
+    ja: { loading: '招待を読み込んでいます…', err: '招待を読み込めませんでした。接続を確認して、メールのリンクをもう一度開いてください。', noToken: 'このリンクは無効です。届いたメールのボタンから開いてください。' }
   }[lang];
   var msgEl = document.getElementById('msg');
   msgEl.textContent = MSG.loading;
